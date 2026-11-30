@@ -7,14 +7,14 @@ import java.util.List;
 public class Pizza implements MenuItem{
     private String crustType;
     private String pizzaSize;
-    private List<Topping> topping;
+    private List<Topping> toppings;
     private boolean stuffed;
 
     public Pizza(String crustType, String pizzaSize, boolean stuffed) {
         this.crustType = crustType;
         this.pizzaSize = pizzaSize;
         this.stuffed = stuffed;
-        this.topping = new ArrayList<>();
+        this.toppings = new ArrayList<>();
     }
 
     public String getCrustType() {
@@ -25,8 +25,8 @@ public class Pizza implements MenuItem{
         return pizzaSize;
     }
 
-    public List<Topping> getTopping() {
-        return topping;
+    public List<Topping> getToppings() {
+        return toppings;
     }
 
     public void setStuffed(boolean stuffed) {
@@ -36,8 +36,8 @@ public class Pizza implements MenuItem{
     public boolean isStuffed() {
         return stuffed;
     }
-    public void addTopping(Topping topping1) {
-        topping.add(topping1);
+    public void addTopping(Topping topping) {
+        toppings.add(topping);
     }
 
     @Override

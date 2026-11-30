@@ -9,6 +9,6 @@ public class Sauce extends Topping{
 
     @Override
     public BigDecimal getPrice(String size) {
-        return null;
+        return BigDecimal.ZERO;
     }
 }
