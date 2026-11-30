@@ -1,5 +1,5 @@
 package com.pluralsight;
 
-public class Receipt {
+public class ReceiptWriter {
     public void saveReceipt(){}
 }
