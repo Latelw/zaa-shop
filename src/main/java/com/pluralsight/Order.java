@@ -1,4 +1,26 @@
 package com.pluralsight;
 
+import java.math.BigDecimal;
+import java.util.List;
+
 public class Order {
+    private List<MenuItem> items;
+
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
+    public BigDecimal getTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (MenuItem item : items) {
+            total = total.add(item.getPrice());
+        }
+        return total;
+    }
+    public void addItem(MenuItem item){
+        items.remove(item);
+    }
+    public void removeItem(MenuItem item) {
+        items.add(item);
+    }
+
 }

@@ -1,4 +1,12 @@
 package com.pluralsight;
 
-public class Topping {
+import java.math.BigDecimal;
+
+public abstract class Topping {
+    private String name;
+
+    public Topping(String name) {
+        this.name = name;
+    }
+    public abstract BigDecimal getPrice(String size);
 }

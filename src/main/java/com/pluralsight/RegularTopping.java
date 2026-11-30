@@ -1,4 +1,14 @@
 package com.pluralsight;
 
-public class RegularTopping {
+import java.math.BigDecimal;
+
+public class RegularTopping extends Topping{
+    public RegularTopping(String name) {
+        super(name);
+    }
+
+    @Override
+    public BigDecimal getPrice(String size) {
+        return null;
+    }
 }

@@ -1,4 +1,15 @@
 package com.pluralsight;
 
-public class GarlicKnots {
+import java.math.BigDecimal;
+
+public class GarlicKnot implements MenuItem{
+    @Override
+    public BigDecimal getPrice() {
+        return null;
+    }
+
+    @Override
+    public String getDetail() {
+        return "";
+    }
 }
