@@ -5,11 +5,11 @@ import java.math.BigDecimal;
 public class GarlicKnots implements MenuItem{
     @Override
     public BigDecimal getPrice() {
-        return null;
+        return new BigDecimal("1.50");
     }
 
     @Override
     public String getDetail() {
-        return "";
+        return "Garlic Knots (one size)";
     }
 }

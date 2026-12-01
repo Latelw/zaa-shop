@@ -9,6 +9,15 @@ public class Pizza implements MenuItem{
     private String pizzaSize;
     private List<Topping> toppings;
     private boolean stuffed;
+    private Sauce sauce;
+
+    public Sauce getSauce() {
+        return sauce;
+    }
+
+    public void setSauce(Sauce sauce) {
+        this.sauce = sauce;
+    }
 
     public Pizza(String crustType, String pizzaSize, boolean stuffed) {
         this.crustType = crustType;
@@ -42,11 +51,42 @@ public class Pizza implements MenuItem{
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+      //Initializing one variable for base total and then add cost of the premium toppings. (HIGHLIGHT) initially tried to use two separate variables to calculate the pizza cost without toppimgs
+
+
+        BigDecimal baseTotal = BigDecimal.ZERO;
+      //Determine Pizza Size
+        if (pizzaSize.equalsIgnoreCase("8\"")){
+            baseTotal = baseTotal.add(new BigDecimal("8.50"));
+        } else if (pizzaSize.equalsIgnoreCase("12\"")) {
+            baseTotal = baseTotal.add(new BigDecimal("12.00"));
+
+        } else if (pizzaSize.equalsIgnoreCase("16\"")) {
+            baseTotal = baseTotal.add(new BigDecimal("16.50"));
+        }
+        for (Topping topping : toppings) {
+            //If loop looks for premium toppings within list and calls getPrice method from the necessary class.
+            //Adds to the total.
+            if (topping instanceof PremiumTopping){
+                baseTotal = baseTotal.add(topping.getPrice(getPizzaSize()));
+
+            }
+        }
+        return baseTotal;
     }
+   /* public void stuffedStatement() {
+        if (isStuffed()) {
+            System.out.println("Stuffed Crust");
+        } else {
+            System.out.println("");
+        }
+    }*/
 
     @Override
     public String getDetail() {
-        return "";
+
+        return getPizzaSize() + " PIZZA \n" +
+                "-Crust: " + getCrustType() + "Stuffed crust: " + isStuffed() + "\n" + "-Sauce: " + getSauce() + "\n" +
+                "-Toppings: " + getToppings();
     }
 }
