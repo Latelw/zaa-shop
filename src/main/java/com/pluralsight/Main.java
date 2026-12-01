@@ -1,6 +1,6 @@
-package com.pluralsight.pos;
+package com.pluralsight;
 
-import com.pluralsight.UserInterface;
+import com.pluralsight.pos.UserInterface;
 
 public class Main {
     public static void main(String[] args) {

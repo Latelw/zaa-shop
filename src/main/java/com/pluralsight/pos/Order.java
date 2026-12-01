@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.pos;
+
+import com.pluralsight.menuitems.MenuItem;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

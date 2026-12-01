@@ -1,8 +1,8 @@
-package com.pluralsight;
+package com.pluralsight.menuitems;
 
 import java.math.BigDecimal;
 
-public class GarlicKnots implements MenuItem{
+public class GarlicKnots implements MenuItem {
     @Override
     public BigDecimal getPrice() {
         return new BigDecimal("1.50");

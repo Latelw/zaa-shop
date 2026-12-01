@@ -1,10 +1,14 @@
-package com.pluralsight;
+package com.pluralsight.menuitems;
+
+import com.pluralsight.toppings.PremiumTopping;
+import com.pluralsight.toppings.Sauce;
+import com.pluralsight.toppings.Topping;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Pizza implements MenuItem{
+public class Pizza implements MenuItem {
     private String crustType;
     private String pizzaSize;
     private List<Topping> toppings;

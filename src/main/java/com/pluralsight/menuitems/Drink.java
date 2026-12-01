@@ -1,8 +1,8 @@
-package com.pluralsight;
+package com.pluralsight.menuitems;
 
 import java.math.BigDecimal;
 
-public class Drink implements MenuItem{
+public class Drink implements MenuItem {
     private String size;
     private String flavor;
 
