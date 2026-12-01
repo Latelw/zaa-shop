@@ -86,7 +86,9 @@ public class Pizza implements MenuItem{
     public String getDetail() {
 
         return getPizzaSize() + " PIZZA \n" +
-                "-Crust: " + getCrustType() + "Stuffed crust: " + isStuffed() + "\n" + "-Sauce: " + getSauce() + "\n" +
-                "-Toppings: " + getToppings();
+                "-Crust: " + getCrustType() +
+                "\n-Stuffed crust: " + isStuffed() +
+                "\n-Sauce: " + getSauce() +
+                "\n-Toppings: " + getToppings();
     }
 }

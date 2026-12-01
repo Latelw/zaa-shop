@@ -21,11 +21,22 @@ public class Drink implements MenuItem{
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        BigDecimal price = BigDecimal.ZERO;
+
+        if (size.equalsIgnoreCase("S")) {
+            price = price.add(new BigDecimal("2.00"));
+        } else if (size.equalsIgnoreCase("M")) {
+            price = price.add(new BigDecimal("2.50"));
+        } else if (size.equalsIgnoreCase("L")) {
+            price = price.add(new BigDecimal("3.00"));
+        }
+        return price;
     }
 
     @Override
     public String getDetail() {
-        return "";
+        return "Drink\n" +
+                "-Size: " + getSize() +
+                "\n" + getFlavor();
     }
 }
