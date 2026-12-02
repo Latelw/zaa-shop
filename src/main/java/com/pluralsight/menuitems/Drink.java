@@ -34,7 +34,7 @@ public class Drink implements MenuItem {
     }
 
     @Override
-    public String getDetail() {
+    public String getDetails() {
         return "Drink\n" +
                 "-Size: " + getSize() +
                 "\n" + getFlavor();

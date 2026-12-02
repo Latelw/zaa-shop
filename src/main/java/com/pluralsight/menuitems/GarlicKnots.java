@@ -9,7 +9,7 @@ public class GarlicKnots implements MenuItem {
     }
 
     @Override
-    public String getDetail() {
+    public String getDetails() {
         return "Garlic Knots (one size)";
     }
 }
