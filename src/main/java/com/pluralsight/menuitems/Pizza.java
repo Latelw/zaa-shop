@@ -50,6 +50,7 @@ public class Pizza implements MenuItem {
         return stuffed;
     }
     public void addTopping(Topping topping) {
+
         toppings.add(topping);
     }
 
@@ -78,13 +79,6 @@ public class Pizza implements MenuItem {
         }
         return baseTotal;
     }
-   /* public void stuffedStatement() {
-        if (isStuffed()) {
-            System.out.println("Stuffed Crust");
-        } else {
-            System.out.println("");
-        }
-    }*/
 
     @Override
     public String getDetail() {

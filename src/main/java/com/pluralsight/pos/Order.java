@@ -23,11 +23,14 @@ public class Order {
         }
         return total;
     }
+    public List getList () {
+        return items;
+    }
     public void addItem(MenuItem item){
-        items.remove(item);
+        items.add(item);
     }
     public void removeItem(MenuItem item) {
-        items.add(item);
+        items.remove(item);
     }
 
 }
