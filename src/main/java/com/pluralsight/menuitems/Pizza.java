@@ -7,6 +7,7 @@ import com.pluralsight.toppings.Topping;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Pizza implements MenuItem {
     private String crustType;
@@ -40,7 +41,7 @@ public class Pizza implements MenuItem {
 
     public String getToppings() {
 
-        return toppings.toString();
+        return toppings.stream().map(Topping:: getName).collect(Collectors.joining(", "));
     }
 
     public void setStuffed(boolean stuffed) {
