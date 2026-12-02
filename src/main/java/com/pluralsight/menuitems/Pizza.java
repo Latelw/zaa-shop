@@ -16,6 +16,14 @@ public class Pizza implements MenuItem {
     private boolean stuffed;
     private Sauce sauce;
 
+    public void setCrustType(String crustType) {
+        this.crustType = crustType;
+    }
+
+    public void setPizzaSize(String pizzaSize) {
+        this.pizzaSize = pizzaSize;
+    }
+
     public Sauce getSauce() {
         return sauce;
     }
