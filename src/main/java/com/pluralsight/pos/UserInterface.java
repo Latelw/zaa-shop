@@ -30,6 +30,7 @@ public class UserInterface {
                 case 1 -> {
                     order = new Order();
                     displayOrderScreen();
+                    running = false;
                 }
                 case 0 -> running = false;
                 default -> System.out.println("Invalid option");
@@ -50,11 +51,26 @@ public class UserInterface {
         boolean running = true;
         while (running) {
             switch (scanner.nextInt()) {
-                case 1 -> addPizza();
-                case 2 -> addDrink();
-                case 3 -> addGarlicKnot();
-                case 4 -> checkOut();
-                case 0 -> cancelOrder();
+                case 1 -> {
+                    addPizza();
+                    running = false;
+                }
+                case 2 -> {
+                    addDrink();
+                    running = false;
+                }
+                case 3 -> {
+                    addGarlicKnot();
+                    running = false;
+                }
+                case 4 -> {
+                    checkOut();
+                    running = false;
+                }
+                case 0 -> {
+                    cancelOrder();
+                    running = false;
+                }
                 default -> System.out.println("Invalid Option");
             }
         }
@@ -88,7 +104,7 @@ public class UserInterface {
 
             }
         }
-        System.out.println("Choosing a crust type: ");
+        System.out.println("Choose a crust type: ");
         System.out.println();
 
     }
