@@ -38,8 +38,9 @@ public class Pizza implements MenuItem {
         return pizzaSize;
     }
 
-    public List<Topping> getToppings() {
-        return toppings;
+    public String getToppings() {
+
+        return toppings.toString();
     }
 
     public void setStuffed(boolean stuffed) {
@@ -80,12 +81,22 @@ public class Pizza implements MenuItem {
         return baseTotal;
     }
 
+    public String stuffedMessage() {
+        String yes = "Y";
+        String no = "N";
+        if (isStuffed()) {
+            return yes;
+        } else {
+            return no;
+        }
+    }
+
     @Override
-    public String getDetail() {
+    public String getDetails() {
 
         return getPizzaSize() + " PIZZA \n" +
                 "-Crust: " + getCrustType() +
-                "\n-Stuffed crust: " + isStuffed() +
+                "\n-Stuffed crust: " + stuffedMessage() +
                 "\n-Sauce: " + getSauce() +
                 "\n-Toppings: " + getToppings();
     }

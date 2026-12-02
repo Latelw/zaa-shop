@@ -23,7 +23,7 @@ public class Order {
         }
         return total;
     }
-    public List getList () {
+    public List<MenuItem> getList () {
         return items;
     }
     public void addItem(MenuItem item){
