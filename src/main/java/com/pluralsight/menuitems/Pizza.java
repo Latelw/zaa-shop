@@ -61,9 +61,9 @@ public class Pizza implements MenuItem {
     public boolean isStuffed() {
         return stuffed;
     }
-    public void addTopping(Topping topping) {
+    public void addTopping(List<Topping> newToppings) {
+        toppings.addAll(newToppings);
 
-        toppings.add(topping);
     }
 
     @Override
@@ -108,7 +108,7 @@ public class Pizza implements MenuItem {
         return getPizzaSize() + " PIZZA \n" +
                 "-Crust: " + getCrustType() +
                 "\n-Stuffed crust: " + stuffedMessage() +
-                "\n-Sauce: " + getSauce() +
+                "\n-Sauce: " + sauce.getName() +
                 "\n-Toppings: " + getToppings();
     }
 }

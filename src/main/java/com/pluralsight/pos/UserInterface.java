@@ -2,8 +2,10 @@ package com.pluralsight.pos;
 
 import com.pluralsight.menuitems.Pizza;
 import com.pluralsight.receiptmanager.ReceiptWriter;
+import com.pluralsight.toppings.Cheese;
 import com.pluralsight.toppings.Meat;
 import com.pluralsight.toppings.Sauce;
+import com.pluralsight.toppings.Topping;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,14 +48,12 @@ public class UserInterface {
     }
 
     public void displayOrderScreen() {
-        System.out.println("Order\n");
-
         //Repeat menu structure
         try {
 
             boolean running = true;
             while (running) {
-                System.out.println("Order\n");
+                System.out.println("=====Order=====");
                 System.out.println("Select from the following: ");
                 System.out.println("1) Add Pizza");
                 System.out.println("2) Add Drink");
@@ -66,8 +66,14 @@ public class UserInterface {
                     case 1 -> addPizza();
                     case 2 -> addDrink();
                     case 3 -> addGarlicKnot();
-                    case 4 -> {checkOut();running = false;}
-                    case 0 -> {cancelOrder();running = false;}
+                    case 4 -> {
+                        checkOut();
+                        running = false;
+                    }
+                    case 0 -> {
+                        cancelOrder();
+                        running = false;
+                    }
                     default -> System.out.println("Invalid Option");
                 }
             }
@@ -84,30 +90,41 @@ public class UserInterface {
         Pizza newPizza = new Pizza(selectPizzaCrust(), selectPizzaSize());
         newPizza.setSauce(selectSauce());
         try {
+            System.out.println("Would you like to add toppings?");
+            System.out.println("1)Y\n2)N");
+            input = scanner.nextInt();
             while (running) {
-                System.out.println("Would you like to add toppings?");
+                switch (input) {
+                    case 1 -> {
+                        newPizza.addTopping(selectTopping());
+                    }
+                    case 2 -> {
+                        System.out.println(newPizza.getDetails());
+                        System.out.println("\n================ " +
+                                "$" + newPizza.getPrice() + " added t0 your order." + " ================");
+                        order.addItem(newPizza); running = false;
+                    }
+                    default -> System.out.println("Invalid option (1 and 2 only)");
+                }
             }
 
         } catch (Exception e) {
             System.out.println("Invalid option");
         }
 
+
     }
+
     public List<Meat> selectMeat() {
         List<Meat> meats = new ArrayList<>();
         int choice;
         boolean running = true;
-        Meat pepperoni = new Meat("Pepperoni", false);
-        Meat sausage = new Meat("Sausage", false);
-        Meat ham = new Meat("Ham", false);
-        Meat bacon = new Meat("Bacon", false);
-        Meat chicken = new Meat("Chicken", false);
-        Meat meatball = new Meat("Meatballs", false);
+
         try {
             while (running) {
                 System.out.println("Select the topping you would like to add: ");
-                System.out.printf("%-12s %-10s %-25s ","8\"", "12\"", "16\"");
-                System.out.printf("%-12s %-10s %-25s","+$1.00","+$2.00","+$3.00");
+                System.out.printf("%-12s %-10s %-15s ", "8\"", "12\"", "16\"\n");
+                System.out.printf("%-12s %-10s %-15s", "+$1.00", "+$2.00", "+$3.00\n");
                 System.out.println("1) Pepperoni");
                 System.out.println("2) Sausage");
                 System.out.println("3) Ham");
@@ -118,12 +135,12 @@ public class UserInterface {
                 choice = scanner.nextInt();
 
                 switch (choice) {
-                    case 1 -> meats.add(pepperoni);
-                    case 2 -> meats.add(sausage);
-                    case 3 -> meats.add(ham);
-                    case 4 -> meats.add(bacon);
-                    case 5 -> meats.add(chicken);
-                    case 6 -> meats.add(meatball);
+                    case 1 -> createMeat(meats, "Pepperoni");
+                    case 2 -> createMeat(meats, "Sausage");
+                    case 3 -> createMeat(meats, "Ham");
+                    case 4 -> createMeat(meats, "Bacon");
+                    case 5 -> createMeat(meats, "Chicken");
+                    case 6 -> createMeat(meats, "Meatball");
                     case 0 -> running = false;
                     default -> System.out.println("Choose 0 to finish adding to your order.");
 
@@ -135,12 +152,49 @@ public class UserInterface {
         return meats;
     }
 
+    public void createMeat(List<Meat> meats, String name) {
+        for (Meat meat : meats) {
+            if (meat.getName().equalsIgnoreCase(name)) {
+                System.out.println("Topping already selected.");
+                return;
+            }
+        }
+        boolean running = true;
+        boolean extra = false;
+        int choice;
+        try {
+            while (running) {
+                System.out.println("Would you like to add extra (2x) " + name + "?");
+
+                System.out.printf("%-12s %-10s %-15s ", "|8\"", "|12\"", "|16\"\n");
+                System.out.printf("%-12s %-10s %-15s", "|+$0.50", "|+$1.00", "|+$1.50");
+                System.out.println();
+                System.out.println("1)Y\n2)N");
+                choice = scanner.nextInt();
+                switch (choice) {
+                    case 1 -> {
+                        extra = true;
+                        running = false;
+                    }
+                    case 2 -> running = false;
+                    default -> System.out.println("Invalid Option (1 or 2 only)");
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Invalid Option");
+
+        }
+        meats.add(new Meat(name, extra));
+        System.out.println(name + " added!");
+    }
+
     public String selectPizzaCrust() {
         String crust = "";
         int input;
         boolean running = true;
         try {
-            while (running){
+            while (running) {
                 System.out.println("Select a crust type: ");
                 System.out.println("1) Regular");
                 System.out.println("2) Thin Crust");
@@ -213,6 +267,7 @@ public class UserInterface {
         }
         return size;
     }
+
     public Sauce selectSauce() {
         String sauce = "";
         int choice;
@@ -231,33 +286,194 @@ public class UserInterface {
                 choice = scanner.nextInt();
 
                 switch (choice) {
-                    case 1 -> {sauce = "Marinara"; running = false;}
-                    case 2 -> {sauce = "Alfredo"; running = false;}
-                    case 3 -> {sauce = "Pesto"; running = false;}
-                    case 4 -> {sauce = "BBQ"; running = false;}
-                    case 5 -> {sauce = "Buffalo"; running = false;}
-                    case 6 -> {sauce = "Olive Oil"; running = false;}
+                    case 1 -> {
+                        sauce = "Marinara";
+                        running = false;
+                    }
+                    case 2 -> {
+                        sauce = "Alfredo";
+                        running = false;
+                    }
+                    case 3 -> {
+                        sauce = "Pesto";
+                        running = false;
+                    }
+                    case 4 -> {
+                        sauce = "BBQ";
+                        running = false;
+                    }
+                    case 5 -> {
+                        sauce = "Buffalo";
+                        running = false;
+                    }
+                    case 6 -> {
+                        sauce = "Olive Oil";
+                        running = false;
+                    }
                     default -> System.out.println("It's not Zaa without the sauce, try again");
                 }
             }
         } catch (Exception e) {
             System.out.println("Invalid option ()");
         }
+
         return new Sauce(sauce);
     }
+
     public void addDrink() {
     }
 
     public void addGarlicKnot() {
     }
 
-    public void selectTopping() {
+    public List<Topping> selectTopping() {
+        boolean running = true;
+        int input;
+        List<Topping> toppings = new ArrayList<>();
+        try {
+            while (running) {
+                System.out.println("Select from the following: ");
+                System.out.println("1) Regular Toppings");
+                System.out.println("2) Premium Toppings ($$$)");
+                System.out.println("0) Finished");
+                input = scanner.nextInt();
+
+                switch (input) {
+                    case 1 -> toppings.addAll(selectRegularToppings());
+                    case 2 -> toppings.addAll(selectPremiumToppings());
+                    case 0 -> {
+                        System.out.println("exiting toppings");
+                        running = false;
+                    }
+                    default -> System.out.println("Invalid input");
+                }
+
+            }
+        } catch (Exception e) {
+
+        }
+        return toppings;
+
+
+
+
     }
+
+    public List<Cheese> selectCheese() {
+        List<Cheese> cheese = new ArrayList<>();
+        int choice;
+        boolean running = true;
+
+        try {
+            while (running) {
+                System.out.println("=====Cheeses=====");
+                System.out.println("Select the topping you would like to add (See Pricing below): ");
+                System.out.printf("%-12s %-10s %-25s ", "8\"", "12\"", "16\"\n");
+                System.out.printf("%-12s %-10s %-25s", "+$0.75", "+$1.50", "+$2.25\n");
+                System.out.println("1) Mozzarella");
+                System.out.println("2) Parmesan");
+                System.out.println("3) Ricotta");
+                System.out.println("4) Goat Cheese");
+                System.out.println("5) Feta");
+                System.out.println("0) Finished");
+                choice = scanner.nextInt();
+
+                switch (choice) {
+                    case 1 -> createCheese(cheese, "Mozzarella");
+                    case 2 -> createCheese(cheese, "Parmesan");
+                    case 3 -> createCheese(cheese, "Ricotta");
+                    case 4 -> createCheese(cheese, "Goat Cheese");
+                    case 5 -> createCheese(cheese, "Feta");
+                    case 0 -> running = false;
+                    default -> System.out.println("Choose 0 to finish adding to your order.");
+
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid Option");
+        }
+        return cheese;
+    }
+
+    public List<Cheese> createCheese(List<Cheese> cheeseList, String name) {
+        for (Cheese cheese : cheeseList) {
+            while (cheese.getName().equalsIgnoreCase(name)) {
+                System.out.println("Topping already selected.");
+            }
+        }
+        boolean running = true;
+        boolean extra = false;
+        int choice;
+        try {
+            while (running) {
+                System.out.println("Would you like to add extra (2x) " + name + "?");
+
+                System.out.printf("%-12s %-10s %-25s ", "|8\"", "|12\"", "|16\"\n");
+                System.out.printf("%-12s %-10s %-25s", "|+$0.30", "|+$0.60", "|+$0.90\n");
+                System.out.println();
+                System.out.println("1)Y\n2)N");
+                choice = scanner.nextInt();
+                switch (choice) {
+                    case 1 -> {
+                        extra = true;
+                        running = false;
+                    }
+                    case 2 -> running = false;
+                    default -> System.out.println("Invalid Option (1 or 2 only)");
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Invalid Option");
+
+        }
+        cheeseList.add(new Cheese(name, extra));
+        System.out.println(name + " added!");
+        return cheeseList;
+    }
+
+
+    public List<Topping> selectRegularToppings() {
+        List<Topping> choice = new ArrayList<>();
+
+
+        return choice;
+    }
+
+    public List<Topping> selectPremiumToppings() {
+        int input;
+        List<Topping> choice = new ArrayList<>();
+        boolean running = true;
+        try {
+            while (running) {
+                System.out.println("""
+                         Choose:\s
+                        1)Meat
+                        2)Cheese
+                        0)Finished""");
+                input = scanner.nextInt();
+
+                switch (input) {
+                    case 1 -> {
+                        choice.addAll(selectMeat());
+                    }
+                    case 2 -> choice.addAll(selectCheese());
+                    case 0 -> running = false;
+                    default -> System.out.println("Invalid input");
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Invalid option");
+        }
+        return choice;
+    }
+
 
     public void checkOut() {
     }
-
 }
+
 
 
 
