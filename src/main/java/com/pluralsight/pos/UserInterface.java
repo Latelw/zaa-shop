@@ -486,8 +486,40 @@ public class UserInterface {
 
 
     public void checkOut()  {
-        writer = new ReceiptWriter(order);
-        System.out.println(writer.writeReceipt());
+       boolean running = true;
+
+       while (running) {
+           try {
+
+               writer = new ReceiptWriter(order);
+               System.out.println(writer.writeReceipt());
+
+               System.out.println("Would you like to proceed to checkout?");
+               System.out.println("1.) Y");
+               System.out.println("2.) N");
+               int choice = scanner.nextInt();
+               scanner.nextLine();
+
+               switch (choice) {
+                   case 1 -> {
+                       writer.saveReceipt();
+                       System.out.println("Thank you for choosing the ZaaShop!");
+                       displayHome();
+                       running = false;
+                   }
+                   case 2 -> {
+                       displayOrderScreen();
+                   running = false;
+                   }
+                   default -> {
+                       return;
+                   }
+               }
+           } catch (Exception e) {
+               System.out.println("Press 2 to go back to Order menu.");
+           }
+
+       }
 
     }
 

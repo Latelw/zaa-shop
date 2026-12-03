@@ -20,14 +20,15 @@ public class ReceiptWriter {
     private static final String DATETIME_PATTERN = DATE_PATTERN + "-" + TIME_PATTERN;
 
 
+
     public ReceiptWriter(Order order) {
         this.order = order;
     }
 
     public void saveReceipt() throws IOException {
-      File receipt = new File("receipt.txt");
+        String name = LocalDateTime.now().format(DateTimeFormatter.ofPattern(DATETIME_PATTERN));
+     File receipt = new File(name);
         BufferedWriter writer = new BufferedWriter(new FileWriter(receipt));
-
         writer.write(writeReceipt());
     }
     public String writeReceipt() {
@@ -39,13 +40,15 @@ public class ReceiptWriter {
         stringBuilder.append("============================\n\n");
 
 
+
+
         stringBuilder.append(LocalDateTime.now().format(DateTimeFormatter.ofPattern(DATETIME_PATTERN)));
         stringBuilder.append("\n");
 
         for (MenuItem item : order.getList()) {
             stringBuilder.append(item.getPrice()
                             .setScale(2, RoundingMode.HALF_UP))
-                    .append("\n").append(" - $");
+                    .append("\n").append(" - ");
 
                     stringBuilder.append(item.getDetails()).append("\n");
         }
