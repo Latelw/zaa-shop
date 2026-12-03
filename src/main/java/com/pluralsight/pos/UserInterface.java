@@ -2,6 +2,8 @@ package com.pluralsight.pos;
 
 import com.pluralsight.menuitems.Pizza;
 import com.pluralsight.receiptmanager.ReceiptWriter;
+import com.pluralsight.toppings.Meat;
+import com.pluralsight.toppings.Sauce;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,8 +78,61 @@ public class UserInterface {
     }
 
     public void addPizza() {
-        Pizza pizza = new Pizza(selectPizzaCrust(), selectPizzaSize());
+        String choice = "";
+        int input;
+        boolean running = true;
+        Pizza newPizza = new Pizza(selectPizzaCrust(), selectPizzaSize());
+        newPizza.setSauce(selectSauce());
+        try {
+            while (running) {
+                System.out.println("Would you like to add toppings?");
+            }
 
+        } catch (Exception e) {
+            System.out.println("Invalid option");
+        }
+
+    }
+    public List<Meat> selectMeat() {
+        List<Meat> meats = new ArrayList<>();
+        int choice;
+        boolean running = true;
+        Meat pepperoni = new Meat("Pepperoni", false);
+        Meat sausage = new Meat("Sausage", false);
+        Meat ham = new Meat("Ham", false);
+        Meat bacon = new Meat("Bacon", false);
+        Meat chicken = new Meat("Chicken", false);
+        Meat meatball = new Meat("Meatballs", false);
+        try {
+            while (running) {
+                System.out.println("Select the topping you would like to add: ");
+                System.out.printf("%-12s %-10s %-25s ","8\"", "12\"", "16\"");
+                System.out.printf("%-12s %-10s %-25s","+$1.00","+$2.00","+$3.00");
+                System.out.println("1) Pepperoni");
+                System.out.println("2) Sausage");
+                System.out.println("3) Ham");
+                System.out.println("4) Bacon");
+                System.out.println("5) Chicken");
+                System.out.println("6) Meatball");
+                System.out.println("0) Finished");
+                choice = scanner.nextInt();
+
+                switch (choice) {
+                    case 1 -> meats.add(pepperoni);
+                    case 2 -> meats.add(sausage);
+                    case 3 -> meats.add(ham);
+                    case 4 -> meats.add(bacon);
+                    case 5 -> meats.add(chicken);
+                    case 6 -> meats.add(meatball);
+                    case 0 -> running = false;
+                    default -> System.out.println("Choose 0 to finish adding to your order.");
+
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid Option");
+        }
+        return meats;
     }
 
     public String selectPizzaCrust() {
@@ -157,6 +212,38 @@ public class UserInterface {
             System.out.println("Invalid input");
         }
         return size;
+    }
+    public Sauce selectSauce() {
+        String sauce = "";
+        int choice;
+        boolean running = true;
+
+        try {
+            while (running) {
+                System.out.println("=====Sauces=====");
+                System.out.println("Select a sauce: ");
+                System.out.println("1) Marinara");
+                System.out.println("2) Alfredo");
+                System.out.println("3) Pesto");
+                System.out.println("4) BBQ");
+                System.out.println("5) Buffalo");
+                System.out.println("6) Olive Oil");
+                choice = scanner.nextInt();
+
+                switch (choice) {
+                    case 1 -> {sauce = "Marinara"; running = false;}
+                    case 2 -> {sauce = "Alfredo"; running = false;}
+                    case 3 -> {sauce = "Pesto"; running = false;}
+                    case 4 -> {sauce = "BBQ"; running = false;}
+                    case 5 -> {sauce = "Buffalo"; running = false;}
+                    case 6 -> {sauce = "Olive Oil"; running = false;}
+                    default -> System.out.println("It's not Zaa without the sauce, try again");
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid option ()");
+        }
+        return new Sauce(sauce);
     }
     public void addDrink() {
     }

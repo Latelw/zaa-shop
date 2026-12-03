@@ -3,7 +3,7 @@ package com.pluralsight.toppings;
 import java.math.BigDecimal;
 
 public class Meat extends PremiumTopping {
-    public Meat(String name, boolean extra) {
+    public Meat(String name,boolean extra) {
         super(name, extra);
     }
 
