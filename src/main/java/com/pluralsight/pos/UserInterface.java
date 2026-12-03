@@ -1,5 +1,6 @@
 package com.pluralsight.pos;
 
+import com.pluralsight.menuitems.MenuItem;
 import com.pluralsight.menuitems.Pizza;
 import com.pluralsight.receiptmanager.ReceiptWriter;
 import com.pluralsight.toppings.Cheese;
@@ -7,6 +8,7 @@ import com.pluralsight.toppings.Meat;
 import com.pluralsight.toppings.Sauce;
 import com.pluralsight.toppings.Topping;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -21,17 +23,18 @@ public class UserInterface {
     }
 
     public void cancelOrder() {
+        order.getList().clear();
     }
 
     public void displayHome() {
-        System.out.println("HOME\n");
-        System.out.println("1) New Order");
-        System.out.println("0) Exit");
-        int choice;
-        try {
-            choice = scanner.nextInt();
-            boolean running = true;
-            while (running) {
+        boolean running = true;
+        while (running) {
+            try {
+                System.out.println("HOME\n");
+                System.out.println("1) New Order");
+                System.out.println("0) Exit");
+                int choice = scanner.nextInt();
+                scanner.nextLine();
                 switch (choice) {
                     case 1 -> {
                         order = new Order();
@@ -41,18 +44,17 @@ public class UserInterface {
                     case 0 -> running = false;
                     default -> System.out.println("Invalid option");
                 }
+            } catch (Exception e) {
+                System.out.println("Incorrect input");
             }
-        } catch (Exception e) {
-            System.out.println("Incorrect input");
         }
     }
 
-    public void displayOrderScreen() {
+    public void displayOrderScreen() throws IOException {
         //Repeat menu structure
-        try {
-
-            boolean running = true;
-            while (running) {
+        boolean running = true;
+        while (running) {
+            try {
                 System.out.println("=====Order=====");
                 System.out.println("Select from the following: ");
                 System.out.println("1) Add Pizza");
@@ -61,14 +63,13 @@ public class UserInterface {
                 System.out.println("4) Checkout");
                 System.out.println("0) Cancel Order");
                 int choice = scanner.nextInt();
+                scanner.nextLine();
 
                 switch (choice) {
                     case 1 -> addPizza();
                     case 2 -> addDrink();
                     case 3 -> addGarlicKnot();
-                    case 4 -> {
-                        checkOut();
-                        running = false;
+                    case 4 -> {checkOut();running = false;
                     }
                     case 0 -> {
                         cancelOrder();
@@ -76,24 +77,27 @@ public class UserInterface {
                     }
                     default -> System.out.println("Invalid Option");
                 }
+            } catch (Exception e) {
+                System.out.println("Invalid input. (0-4 only)");
+                scanner.nextLine();
             }
 
-        } catch (Exception e) {
-            System.out.println("Invalid option (0-4 only)");
+
         }
     }
 
     public void addPizza() {
-        String choice = "";
         int input;
         boolean running = true;
         Pizza newPizza = new Pizza(selectPizzaCrust(), selectPizzaSize());
         newPizza.setSauce(selectSauce());
         try {
-            System.out.println("Would you like to add toppings?");
-            System.out.println("1)Y\n2)N");
-            input = scanner.nextInt();
+
             while (running) {
+                System.out.println("Would you like to add toppings?");
+                System.out.println("1)Y\n2)N");
+                input = scanner.nextInt();
+                scanner.nextLine();
                 switch (input) {
                     case 1 -> {
                         newPizza.addTopping(selectTopping());
@@ -101,8 +105,9 @@ public class UserInterface {
                     case 2 -> {
                         System.out.println(newPizza.getDetails());
                         System.out.println("\n================ " +
-                                "$" + newPizza.getPrice() + " added t0 your order." + " ================");
-                        order.addItem(newPizza); running = false;
+                                "$" + newPizza.getPrice() + " added to your order." + " ================");
+                        order.addItem(newPizza);
+                        running = false;
                     }
                     default -> System.out.println("Invalid option (1 and 2 only)");
                 }
@@ -133,6 +138,7 @@ public class UserInterface {
                 System.out.println("6) Meatball");
                 System.out.println("0) Finished");
                 choice = scanner.nextInt();
+                scanner.nextLine();
 
                 switch (choice) {
                     case 1 -> createMeat(meats, "Pepperoni");
@@ -171,6 +177,7 @@ public class UserInterface {
                 System.out.println();
                 System.out.println("1)Y\n2)N");
                 choice = scanner.nextInt();
+                scanner.nextLine();
                 switch (choice) {
                     case 1 -> {
                         extra = true;
@@ -193,14 +200,16 @@ public class UserInterface {
         String crust = "";
         int input;
         boolean running = true;
-        try {
-            while (running) {
+
+        while (running) {
+            try {
                 System.out.println("Select a crust type: ");
                 System.out.println("1) Regular");
                 System.out.println("2) Thin Crust");
                 System.out.println("3) Thick Crust");
                 System.out.println("4) Cauliflower");
                 input = scanner.nextInt();
+                scanner.nextLine();
 
                 switch (input) {
                     case 1 -> {
@@ -224,9 +233,9 @@ public class UserInterface {
 
                 }
 
+            } catch (Exception e) {
+                System.out.println("Invalid option (1-4 only)");
             }
-        } catch (Exception e) {
-            System.out.println("Invalid option (1-4 only)");
         }
 
         return crust;
@@ -236,13 +245,14 @@ public class UserInterface {
         boolean running = true;
         String size = "";
         int input;
-        try {
-            while (running) {
+        while (running) {
+            try {
                 System.out.println("Choose a Size: ");
                 System.out.println("1) Small (8\")");
                 System.out.println("2) Medium (12\")");
                 System.out.println("3) Large(16\")");
                 input = scanner.nextInt();
+                scanner.nextLine();
 
                 switch (input) {
                     case 1 -> {
@@ -260,10 +270,10 @@ public class UserInterface {
                     }
                     default -> System.out.println("Please select from the menu.");
                 }
+            } catch (Exception e) {
+                System.out.println("Invalid input");
             }
 
-        } catch (Exception e) {
-            System.out.println("Invalid input");
         }
         return size;
     }
@@ -273,8 +283,9 @@ public class UserInterface {
         int choice;
         boolean running = true;
 
-        try {
-            while (running) {
+
+        while (running) {
+            try {
                 System.out.println("=====Sauces=====");
                 System.out.println("Select a sauce: ");
                 System.out.println("1) Marinara");
@@ -284,6 +295,7 @@ public class UserInterface {
                 System.out.println("5) Buffalo");
                 System.out.println("6) Olive Oil");
                 choice = scanner.nextInt();
+                scanner.nextLine();
 
                 switch (choice) {
                     case 1 -> {
@@ -312,11 +324,11 @@ public class UserInterface {
                     }
                     default -> System.out.println("It's not Zaa without the sauce, try again");
                 }
+            } catch (Exception e) {
+                System.out.println("Invalid option ()");
             }
-        } catch (Exception e) {
-            System.out.println("Invalid option ()");
-        }
 
+        }
         return new Sauce(sauce);
     }
 
@@ -330,31 +342,28 @@ public class UserInterface {
         boolean running = true;
         int input;
         List<Topping> toppings = new ArrayList<>();
-        try {
-            while (running) {
+        while (running) {
+            try {
                 System.out.println("Select from the following: ");
                 System.out.println("1) Regular Toppings");
                 System.out.println("2) Premium Toppings ($$$)");
                 System.out.println("0) Finished");
                 input = scanner.nextInt();
+                scanner.nextLine();
 
                 switch (input) {
                     case 1 -> toppings.addAll(selectRegularToppings());
                     case 2 -> toppings.addAll(selectPremiumToppings());
-                    case 0 -> {
-                        System.out.println("exiting toppings");
-                        running = false;
-                    }
+                    case 0 -> running = false;
                     default -> System.out.println("Invalid input");
                 }
 
+            } catch (Exception e) {
+                System.out.println("Invalid input");
             }
-        } catch (Exception e) {
-
         }
+
         return toppings;
-
-
 
 
     }
@@ -364,8 +373,8 @@ public class UserInterface {
         int choice;
         boolean running = true;
 
-        try {
-            while (running) {
+        while (running) {
+            try {
                 System.out.println("=====Cheeses=====");
                 System.out.println("Select the topping you would like to add (See Pricing below): ");
                 System.out.printf("%-12s %-10s %-25s ", "8\"", "12\"", "16\"\n");
@@ -377,6 +386,7 @@ public class UserInterface {
                 System.out.println("5) Feta");
                 System.out.println("0) Finished");
                 choice = scanner.nextInt();
+                scanner.nextLine();
 
                 switch (choice) {
                     case 1 -> createCheese(cheese, "Mozzarella");
@@ -388,24 +398,25 @@ public class UserInterface {
                     default -> System.out.println("Choose 0 to finish adding to your order.");
 
                 }
+            } catch (Exception e) {
+                System.out.println("Invalid Option");
             }
-        } catch (Exception e) {
-            System.out.println("Invalid Option");
         }
         return cheese;
     }
 
     public List<Cheese> createCheese(List<Cheese> cheeseList, String name) {
         for (Cheese cheese : cheeseList) {
-            while (cheese.getName().equalsIgnoreCase(name)) {
+            if (cheese.getName().equalsIgnoreCase(name)) {
                 System.out.println("Topping already selected.");
             }
         }
         boolean running = true;
         boolean extra = false;
         int choice;
-        try {
-            while (running) {
+
+        while (running) {
+            try {
                 System.out.println("Would you like to add extra (2x) " + name + "?");
 
                 System.out.printf("%-12s %-10s %-25s ", "|8\"", "|12\"", "|16\"\n");
@@ -413,6 +424,7 @@ public class UserInterface {
                 System.out.println();
                 System.out.println("1)Y\n2)N");
                 choice = scanner.nextInt();
+                scanner.nextLine();
                 switch (choice) {
                     case 1 -> {
                         extra = true;
@@ -421,10 +433,11 @@ public class UserInterface {
                     case 2 -> running = false;
                     default -> System.out.println("Invalid Option (1 or 2 only)");
                 }
-            }
 
-        } catch (Exception e) {
-            System.out.println("Invalid Option");
+            } catch (Exception e) {
+                System.out.println("Invalid Option");
+
+            }
 
         }
         cheeseList.add(new Cheese(name, extra));
@@ -444,14 +457,15 @@ public class UserInterface {
         int input;
         List<Topping> choice = new ArrayList<>();
         boolean running = true;
-        try {
-            while (running) {
+        while (running) {
+            try {
                 System.out.println("""
                          Choose:\s
                         1)Meat
                         2)Cheese
                         0)Finished""");
                 input = scanner.nextInt();
+                scanner.nextLine();
 
                 switch (input) {
                     case 1 -> {
@@ -461,16 +475,29 @@ public class UserInterface {
                     case 0 -> running = false;
                     default -> System.out.println("Invalid input");
                 }
+            } catch (Exception e) {
+                System.out.println("Invalid option");
             }
 
-        } catch (Exception e) {
-            System.out.println("Invalid option");
+
         }
         return choice;
     }
 
 
-    public void checkOut() {
+    public void checkOut()  {
+        writer = new ReceiptWriter(order);
+        System.out.println(writer.writeReceipt());
+
+    }
+
+    public Order displayOrder() {
+        Order currentOrder = new Order();
+        for (MenuItem menuItem : order.getList()) {
+            currentOrder.addItem(menuItem);
+        }
+        return currentOrder;
+
     }
 }
 
