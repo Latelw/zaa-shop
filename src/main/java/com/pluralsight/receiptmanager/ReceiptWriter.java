@@ -15,8 +15,8 @@ import java.time.format.DateTimeFormatterBuilder;
 
 public class ReceiptWriter {
     private Order order;
-    private static final String DATE_PATTERN = "yyyy-MM-dd";
-    private static final String TIME_PATTERN = "HH:mm:ss";
+    private static final String DATE_PATTERN = "yyyyMMdd";
+    private static final String TIME_PATTERN = "HHmmss";
     private static final String DATETIME_PATTERN = DATE_PATTERN + "-" + TIME_PATTERN;
 
 
@@ -24,12 +24,20 @@ public class ReceiptWriter {
         this.order = order;
     }
 
-    public void saveReceipt() throws IOException {
-      File receipt = new File("receipt.txt");
-        BufferedWriter writer = new BufferedWriter(new FileWriter(receipt));
+    public void saveReceipt(){
+        String name = "receipts/" + LocalDateTime.now()
+                .format(DateTimeFormatter
+                        .ofPattern(DATETIME_PATTERN)) + ".txt";
 
-        writer.write(writeReceipt());
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(name))) {
+            writer.write(writeReceipt());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+
     }
+
     public String writeReceipt() {
         StringBuilder stringBuilder = new StringBuilder();
 
@@ -45,14 +53,14 @@ public class ReceiptWriter {
         for (MenuItem item : order.getList()) {
             stringBuilder.append(item.getPrice()
                             .setScale(2, RoundingMode.HALF_UP))
-                    .append("\n").append(" - $");
+                    .append("\n").append(" - ");
 
-                    stringBuilder.append(item.getDetails()).append("\n");
+            stringBuilder.append(item.getDetails()).append("\n");
         }
         stringBuilder.append("============================");
         stringBuilder.append("Total: $").append(order.getTotal()
                 .setScale(2, RoundingMode.HALF_UP));
         stringBuilder.append("============================");
-            return stringBuilder.toString();
+        return stringBuilder.toString();
     }
 }
