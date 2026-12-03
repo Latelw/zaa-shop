@@ -16,6 +16,14 @@ public class Pizza implements MenuItem {
     private boolean stuffed;
     private Sauce sauce;
 
+
+    public Pizza(String crustType, String pizzaSize) {
+        this.crustType = crustType;
+        this.pizzaSize = pizzaSize;
+        this.stuffed = false;
+        this.toppings = new ArrayList<>();
+    }
+
     public void setCrustType(String crustType) {
         this.crustType = crustType;
     }
@@ -32,12 +40,6 @@ public class Pizza implements MenuItem {
         this.sauce = sauce;
     }
 
-    public Pizza(String crustType, String pizzaSize, boolean stuffed) {
-        this.crustType = crustType;
-        this.pizzaSize = pizzaSize;
-        this.stuffed = stuffed;
-        this.toppings = new ArrayList<>();
-    }
 
     public String getCrustType() {
         return crustType;
