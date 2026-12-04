@@ -1,5 +1,7 @@
 package com.pluralsight.pos;
 
+import com.pluralsight.menuitems.Drink;
+import com.pluralsight.menuitems.GarlicKnots;
 import com.pluralsight.menuitems.MenuItem;
 import com.pluralsight.menuitems.Pizza;
 import com.pluralsight.receiptmanager.ReceiptWriter;
@@ -333,9 +335,93 @@ public class UserInterface {
     }
 
     public void addDrink() {
+        String flavor = selectFlavor();
+        String size = selectDrinkSize();
+        order.addItem(new Drink(flavor,size));
+
+        System.out.println(size + " " + flavor + " added to your cart!");
+    }
+    public String selectFlavor() {
+        boolean running = true;
+        String flavor = "";
+        String size = "";
+        while (running) {
+            try {
+                System.out.println("Choose a flavor: ");
+                System.out.println("1)Cola");
+                System.out.println("2)Lemonade");
+                System.out.println("3)Iced Tea");
+                System.out.println("4)Water");
+                System.out.println("0) Back");
+                int choice = scanner.nextInt();
+                scanner.nextLine();
+                switch (choice) {
+                    case 1 -> {
+                        flavor = "cola";
+                        running = false;
+                    }
+                    case 2 -> {
+                        flavor = "Lemonade";
+                        running = false;
+                    }
+                    case 3 -> {
+                        flavor = "Iced Tea";
+                        running = false;
+                    }
+                    case 4 -> {
+                        flavor = "Water";
+                        running = false;
+                    }
+                    case 0 -> {
+                        displayOrderScreen();
+                        running = false;
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Invalid input");
+            }
+        }
+        return flavor;
+    }
+    public String selectDrinkSize() {
+        boolean running = true;
+        String size = "";
+        while (running) {
+            try {
+                System.out.println("Select Drink Size: ");
+                System.out.println("1) Small");
+                System.out.println("2) Medium");
+                System.out.println("3) Large");
+                System.out.println("0) Back");
+                int choice = scanner.nextInt();
+                scanner.nextLine();
+
+                switch (choice) {
+                    case 1 -> {size = "S";
+                        running = false;
+                    }
+                    case 2 -> {size = "M";
+                        running = false;
+                    }
+                    case 3 -> {size = "L";
+                        running = false;
+                    }
+                    case 0 -> {displayOrderScreen();
+                        running = false;
+                    }
+                    default -> System.out.println("Press 0 to return to the Order Screen");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Invalid option");
+            }
+        }
+        return size;
     }
 
     public void addGarlicKnot() {
+        order.addItem(new GarlicKnots());
+        System.out.println("Garlic Knots added!");
     }
 
     public List<Topping> selectTopping() {
