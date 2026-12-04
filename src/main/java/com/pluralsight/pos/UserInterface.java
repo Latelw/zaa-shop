@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.IntStream;
 
 public class UserInterface {
     private Scanner scanner;
@@ -71,18 +72,20 @@ public class UserInterface {
                 System.out.println("2) Add Drink");
                 System.out.println("3) Add Garlic Knots");
                 System.out.println("4) Checkout");
+                System.out.println("5) Remove Item");
                 System.out.println("0) Cancel Order");
                 int choice = scanner.nextInt();
                 scanner.nextLine();
 
                 switch (choice) {
-                    case 1 -> order.addItem(pizzaBuilder.buildPizza());
+                    case 1 -> addPizza();
                     case 2 -> addDrink();
                     case 3 -> addGarlicKnot();
                     case 4 -> {
                         checkOut();
                         running = false;
                     }
+                    case 5 -> removeItem();
                     case 0 -> {
                         cancelOrder();
                         running = false;
@@ -90,7 +93,7 @@ public class UserInterface {
                     default -> System.out.println("Invalid Option");
                 }
             } catch (Exception e) {
-                System.out.println("Invalid input. (0-4 only)");
+                System.out.println("Invalid input. (0-5 only)");
                 scanner.nextLine();
             }
 
@@ -98,11 +101,17 @@ public class UserInterface {
         }
     }
 
+    public void addPizza() {
+        Pizza pizza = pizzaBuilder.buildPizza();
+        order.addItem(pizza);
+
+    }
+
     public void addDrink() {
-      Drink drink = drinkBuilder.buildDrink();
+        Drink drink = drinkBuilder.buildDrink();
         order.addItem(drink);
 
-        System.out.println(drink.getSize() + drink.getFlavor() +" added to your cart!");
+        System.out.println(drink.getSize() + drink.getFlavor() + " added to your cart!");
     }
 
 
@@ -158,7 +167,33 @@ public class UserInterface {
         return currentOrder;
 
     }
+
+    public void removeItem() {
+
+        while (!order.getList().isEmpty()) {
+
+            System.out.println("Select an item to remove: ");
+            IntStream.range(0, order.getList().size()).forEach(i -> System.out.println((i + 1)
+                    + order.getList().get(i).getDetails()));
+            System.out.println("0) Back");
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+            if (choice == 0) {
+                return;
+            }
+            if (choice < 1 || choice > order.getList().size()) {
+                System.out.println("Invalid option");
+                return;
+            }
+            MenuItem selectedItem = order.getList().get(choice - 1);
+            order.getList().remove(selectedItem);
+
+            System.out.println("Item has been removed");
+        }
+    }
+
 }
+
 
 
 

@@ -30,7 +30,7 @@ public class Order {
         items.add(item);
     }
     public void removeItem(MenuItem item) {
-        items.remove(item);
+            items.remove(item);
     }
 
 }

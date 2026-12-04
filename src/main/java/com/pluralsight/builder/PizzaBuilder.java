@@ -326,7 +326,7 @@ public class PizzaBuilder {
                 System.out.println("\n===== Meats =====\n");
                 System.out.println("Select the topping you would like to add:");
                 System.out.printf("%-18s %-10s %-15s %-10s%n","Pizza Size", "8\"", "12\"", "16\"\n");
-                System.out.printf("%-18s %-10s %-15s %-10s%n", "+$1.00", "+$2.00", "+$3.00\n");
+                System.out.printf("%-18s %-10s %-15s %-10s%n", "Price", "+$1.00", "+$2.00", "+$3.00\n");
 
                 System.out.println("1) Pepperoni");
                 System.out.println("2) Sausage");
