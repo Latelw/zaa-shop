@@ -40,6 +40,7 @@ public class ReceiptWriter {
 
     public String writeReceipt() {
         StringBuilder stringBuilder = new StringBuilder();
+        String orderName = LocalDateTime.now().format(DateTimeFormatter.ofPattern(DATETIME_PATTERN));
 
         stringBuilder.append("============================\n");
         stringBuilder.append("          ZAAShop\n");
@@ -47,20 +48,22 @@ public class ReceiptWriter {
         stringBuilder.append("============================\n\n");
 
 
-        stringBuilder.append(LocalDateTime.now().format(DateTimeFormatter.ofPattern(DATETIME_PATTERN)));
+        stringBuilder.append(orderName);
         stringBuilder.append("\n");
 
         for (MenuItem item : order.getList()) {
-            stringBuilder.append(item.getPrice()
+            stringBuilder.append(item.getDetails())
+                    .append(" - $")
+                    .append(item.getPrice()
                             .setScale(2, RoundingMode.HALF_UP))
-                    .append("\n").append(" - ");
+                    .append("\n");
 
-            stringBuilder.append(item.getDetails()).append("\n");
         }
-        stringBuilder.append("============================");
-        stringBuilder.append("Total: $").append(order.getTotal()
+        stringBuilder.append("============================\n");
+        stringBuilder.append("Total: $")
+                .append(order.getTotal()
                 .setScale(2, RoundingMode.HALF_UP));
-        stringBuilder.append("============================");
+        stringBuilder.append("\n============================\n");
         return stringBuilder.toString();
     }
 }

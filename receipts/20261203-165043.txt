@@ -1,0 +1,13 @@
+============================
+          ZAAShop
+       Order Receipt
+============================
+
+20261203-165043
+27.75
+ - 16" PIZZA 
+-Crust: Regular
+-Stuffed crust: N
+-Sauce: Marinara
+-Toppings: Sausage, Pepperoni, Mozzarella
+============================Total: $27.75============================

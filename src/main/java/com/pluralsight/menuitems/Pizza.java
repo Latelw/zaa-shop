@@ -104,7 +104,7 @@ public class Pizza implements MenuItem {
 
     @Override
     public String getDetails() {
-        //getprice
+        //getPrice
 
         return getPizzaSize() + " PIZZA \n" +
                 "-Crust: " + getCrustType() +

@@ -1,0 +1,19 @@
+============================
+          ZAAShop
+       Order Receipt
+============================
+
+20261203-212333
+16" PIZZA 
+-Crust: Thick Crust
+-Stuffed crust: N
+-Sauce: Marinara
+-Toppings: Pepperoni, Bacon, Mozzarella - $27.75
+12" PIZZA 
+-Crust: Thin Crust
+-Stuffed crust: N
+-Sauce: Pesto
+-Toppings: Pepperoni - $14.00
+============================
+Total: $41.75
+============================
