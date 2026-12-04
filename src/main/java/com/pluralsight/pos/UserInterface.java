@@ -106,7 +106,6 @@ public class UserInterface {
     public String selectFlavor() {
         boolean running = true;
         String flavor = "";
-        String size = "";
         while (running) {
             try {
                 System.out.println("Choose a flavor: ");

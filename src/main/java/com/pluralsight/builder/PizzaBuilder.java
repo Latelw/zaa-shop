@@ -1,10 +1,7 @@
 package com.pluralsight.builder;
 
 import com.pluralsight.menuitems.Pizza;
-import com.pluralsight.toppings.Cheese;
-import com.pluralsight.toppings.Meat;
-import com.pluralsight.toppings.Sauce;
-import com.pluralsight.toppings.Topping;
+import com.pluralsight.toppings.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -146,7 +143,6 @@ public class PizzaBuilder {
         return size;
     }
 
-    // ================= SAUCE =================
 
     public Sauce selectSauce() {
 
@@ -204,7 +200,6 @@ public class PizzaBuilder {
         return new Sauce(sauce);
     }
 
-
     public List<Topping> selectTopping() {
 
         boolean running = true;
@@ -238,10 +233,49 @@ public class PizzaBuilder {
 
 
     public List<Topping> selectRegularToppings() {
+        RegularTopping onions = new RegularTopping("Onion");
+        RegularTopping mushrooms = new RegularTopping("Mushroom");
+        RegularTopping bellPeppers = new RegularTopping("Bell Peppers");
+        RegularTopping olives = new RegularTopping("Olives");
+        RegularTopping tomatoes = new RegularTopping("Tomatoes");
+        RegularTopping spinach = new RegularTopping("Spinach");
+        RegularTopping basil = new RegularTopping("Basil");
+        RegularTopping pineapples = new RegularTopping("Pineapples");
+        RegularTopping anchovies = new RegularTopping("Anchovies");
 
         List<Topping> choice = new ArrayList<>();
+        int input;
+        boolean running = true;
+        while (running) {
+            System.out.println("Choose from the following: ");
+            System.out.println("1) Onions");
+            System.out.println("2) Mushrooms");
+            System.out.println("3) Bell Peppers");
+            System.out.println("4) Olives");
+            System.out.println("5) Tomatoes");
+            System.out.println("6) Spinach");
+            System.out.println("7) Basil");
+            System.out.println("8) Pineapple");
+            System.out.println("9) Anchovies");
+            System.out.println("0) Finished");
+            input = scanner.nextInt();
+            scanner.nextLine();
 
-        // Add your regular topping selection logic here.
+            switch (input) {
+                case 1 -> choice.add(onions);
+                case 2 -> choice.add(mushrooms);
+                case 3 -> choice.add(bellPeppers);
+                case 4 -> choice.add(olives);
+                case 5 -> choice.add(tomatoes);
+                case 6 -> choice.add(spinach);
+                case 7 -> choice.add(basil);
+                case 8 -> choice.add(pineapples);
+                case 9 -> choice.add(anchovies);
+                case 0 -> running = false;
+                default -> System.out.println("Press 0 to finish.");
+            }
+        }
+
 
         return choice;
     }
@@ -289,9 +323,10 @@ public class PizzaBuilder {
 
         while (running) {
             try {
+                System.out.println("\n===== Meats =====\n");
                 System.out.println("Select the topping you would like to add:");
-                System.out.printf("%-12s %-10s %-15s ", "8\"", "12\"", "16\"\n");
-                System.out.printf("%-12s %-10s %-15s", "+$1.00", "+$2.00", "+$3.00\n");
+                System.out.printf("%-18s %-10s %-15s %-10s%n","Pizza Size", "8\"", "12\"", "16\"\n");
+                System.out.printf("%-18s %-10s %-15s %-10s%n", "+$1.00", "+$2.00", "+$3.00\n");
 
                 System.out.println("1) Pepperoni");
                 System.out.println("2) Sausage");
@@ -340,8 +375,8 @@ public class PizzaBuilder {
             try {
                 System.out.println("Would you like to add extra (2x) " + name + "?");
 
-                System.out.printf("%-12s %-10s %-15s ", "|8\"", "|12\"", "|16\"\n");
-                System.out.printf("%-12s %-10s %-15s", "|+$0.50", "|+$1.00", "|+$1.50");
+                System.out.printf("%-18s %-10s %-15s %-10s%n","Pizza Size", "|8\"", "|12\"", "|16\"\n");
+                System.out.printf("%-18s %-10s %-15s %-10s%n","Additional Cost", "|+$0.50", "|+$1.00", "|+$1.50");
                 System.out.println();
                 System.out.println("1) Y\n2) N");
 
@@ -377,8 +412,8 @@ public class PizzaBuilder {
             try {
                 System.out.println("===== Cheeses =====");
                 System.out.println("Select the topping you would like to add (See Pricing below):");
-                System.out.printf("%-12s %-10s %-25s ", "8\"", "12\"", "16\"\n");
-                System.out.printf("%-12s %-10s %-25s", "+$0.75", "+$1.50", "+$2.25\n");
+                System.out.printf("%-18s %-10s %-15s %-10s%n","Pizza Size", "8\"", "12\"", "16\"\n");
+                System.out.printf("%-18s %-10s %-15s %-10s%n","Additional Cost", "+$0.75", "+$1.50", "+$2.25\n");
 
                 System.out.println("1) Mozzarella");
                 System.out.println("2) Parmesan");
@@ -425,8 +460,8 @@ public class PizzaBuilder {
             try {
                 System.out.println("Would you like to add extra (2x) " + name + "?");
 
-                System.out.printf("%-12s %-10s %-25s ", "|8\"", "|12\"", "|16\"\n");
-                System.out.printf("%-12s %-10s %-25s", "|+$0.30", "|+$0.60", "|+$0.90\n");
+                System.out.printf("%-18s %-10s %-15s %-10s%n", "Pizza Size", "|8\"", "|12\"", "|16\"\n");
+                System.out.printf("%-18s %-10s %-15s %-10s%n", "Additional Cost", "|+$0.30", "|+$0.60", "|+$0.90\n");
 
                 System.out.println();
                 System.out.println("1) Y\n2) N");
