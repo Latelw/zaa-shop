@@ -81,10 +81,7 @@ public class UserInterface {
                     case 1 -> addPizza();
                     case 2 -> addDrink();
                     case 3 -> addGarlicKnot();
-                    case 4 -> {
-                        checkOut();
-                        running = false;
-                    }
+                    case 4 -> checkOut();
                     case 5 -> removeItem();
                     case 0 -> {
                         cancelOrder();
@@ -126,6 +123,10 @@ public class UserInterface {
 
         while (running) {
             try {
+                if (order.getList().isEmpty()) {
+                    System.out.println("Please add items before checking out.");
+                    return;
+                }
 
                 writer = new ReceiptWriter(order);
                 System.out.println(writer.writeReceipt());
@@ -144,12 +145,10 @@ public class UserInterface {
                         running = false;
                     }
                     case 2 -> {
-                        displayOrderScreen();
-                        running = false;
-                    }
-                    default -> {
                         return;
                     }
+
+
                 }
             } catch (Exception e) {
                 System.out.println("Press 2 to go back to Order menu.");
@@ -174,7 +173,7 @@ public class UserInterface {
 
             System.out.println("Select an item to remove: ");
             IntStream.range(0, order.getList().size()).forEach(i -> System.out.println((i + 1)
-                    + order.getList().get(i).getDetails()));
+                    + "." + order.getList().get(i).getDetails()));
             System.out.println("0) Back");
             int choice = scanner.nextInt();
             scanner.nextLine();
