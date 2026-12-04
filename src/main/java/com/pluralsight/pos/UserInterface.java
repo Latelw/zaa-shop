@@ -26,13 +26,14 @@ public class UserInterface {
 
     public void cancelOrder() {
         order.getList().clear();
+        displayHome();
     }
 
     public void displayHome() {
         boolean running = true;
         while (running) {
             try {
-                System.out.println("HOME\n");
+                System.out.println("============== HOME ==============");
                 System.out.println("1) New Order");
                 System.out.println("0) Exit");
                 int choice = scanner.nextInt();
@@ -57,7 +58,7 @@ public class UserInterface {
         boolean running = true;
         while (running) {
             try {
-                System.out.println("=====Order=====");
+                System.out.println("============== Order ==============");
                 System.out.println("Select from the following: ");
                 System.out.println("1) Add Pizza");
                 System.out.println("2) Add Drink");
